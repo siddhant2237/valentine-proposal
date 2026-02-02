@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>A Question For You 💜</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+/* -------- INTRO PAGE -------- */
+.intro {
+  background: black;
+  color: white;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.intro h1 {
+  font-size: 32px;
+  margin-bottom: 40px;
+}
+
+.door {
+  font-size: 70px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.door:hover {
+  transform: scale(1.1);
+}
+
+/* -------- PAGE 1 : KBC STYLE -------- */
+.page1 {
+  background: radial-gradient(circle, #5e2b97, #2b004f);
+  height: 100vh;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  position: relative;
+}
+
+.box {
+  background: rgba(0,0,0,0.45);
+  padding: 45px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(255,255,255,0.15);
+  z-index: 2;
+}
+
+.box h1 {
+  font-size: 32px;
+  margin-bottom: 35px;
+}
+
+button {
+  padding: 14px 36px;
+  font-size: 18px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  position: absolute;
+}
+
+#yes {
+  background: gold;
+  color: black;
+  position: static;
+  margin-right: 25px;
+}
+
+#no {
+  background: crimson;
+  color: white;
+}
+
+/* Thinking people GIF */
+.people {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  text-align: center;
+  opacity: 0.7;
+}
+
+.people img {
+  width: 320px;
+}
+
+/* -------- PAGE 2 : CELEBRATION -------- */
+.page2 {
+  background: linear-gradient(135deg, #fff0f5, #ffe4ec);
+  height: 100vh;
+  display: none;
+  font-family: 'Pacifico', cursive;
+  color: #ff4d88;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.page2 h1 {
+  font-size: 52px;
+}
+
+.page2 p {
+  font-size: 34px;
+}
+
+/* Corner GIFs */
+.corner {
+  position: absolute;
+  width: 110px;
+}
+
+.tl { top: 20px; left: 20px; }
+.tr { top: 20px; right: 20px; }
+.bl { bottom: 20px; left: 20px; }
+.br { bottom: 20px; right: 20px; border-radius: 20px; }
+
+/* Hearts */
+.heart {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: pink;
+  transform: rotate(45deg);
+  animation: float 10s linear infinite;
+  opacity: 0.6;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background: pink;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.heart::before { top: -10px; left: 0; }
+.heart::after { left: -10px; top: 0; }
+
+@keyframes float {
+  from {
+    transform: translateY(120vh) rotate(45deg);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(-30vh) rotate(45deg);
+    opacity: 1;
+  }
+}
+
+/* Roses (random drift) */
+.rose {
+  position: absolute;
+  top: -40px;
+  font-size: 22px;
+  animation: fall 8s linear infinite;
+  opacity: 0.85;
+}
+
+@keyframes fall {
+  0%   { transform: translate(0, -40px) rotate(0deg); }
+  25%  { transform: translate(30px, 25vh) rotate(90deg); }
+  50%  { transform: translate(-30px, 50vh) rotate(180deg); }
+  75%  { transform: translate(20px, 75vh) rotate(270deg); }
+  100% { transform: translate(-20px, 110vh) rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- AUDIO -->
+<audio id="seriousMusic" loop>
+  <source src="music_serious.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="cuteMusic" loop>
+  <source src="music_cute.mp3" type="audio/mpeg">
+</audio>
+
+<!-- INTRO -->
+<div class="intro" id="intro">
+  <h1>There is a question for you…</h1>
+  <div class="door" onclick="openDoor()">🚪</div>
+</div>
+
+<!-- QUESTION PAGE -->
+<div class="page1" id="page1">
+  <div class="box">
+    <h1>Cutie ji will you be my Valentine? 💜</h1>
+    <button id="yes" onclick="goYes()">YES</button>
+    <button id="no">NO</button>
+  </div>
+
+  <div class="people">
+    <img src="people.gif">
+  </div>
+</div>
+
+<!-- CELEBRATION PAGE -->
+<div class="page2" id="page2">
+  <div>
+    <h1>Yay! cupcake 💖</h1>
+    <p>we are each other’s<br>Valentine’s now 💕</p>
+  </div>
+
+  <img src="doraemon.gif" class="corner tl">
+  <img src="shinchan.gif" class="corner tr">
+  <img src="pikachu.gif" class="corner bl">
+  <img src="herphoto.gif" class="corner br">
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+
+function moveNo() {
+  noBtn.style.left = Math.random() * (window.innerWidth - 140) + "px";
+  noBtn.style.top  = Math.random() * (window.innerHeight - 140) + "px";
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("mousedown", moveNo);
+
+function openDoor() {
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("page1").style.display = "flex";
+  document.getElementById("seriousMusic").play();
+}
+
+function goYes() {
+  document.getElementById("page1").style.display = "none";
+  document.getElementById("page2").style.display = "flex";
+
+  document.getElementById("seriousMusic").pause();
+  document.getElementById("cuteMusic").play();
+
+  // Hearts
+  for (let i = 0; i < 25; i++) {
+    let h = document.createElement("div");
+    h.className = "heart";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.animationDuration = (8 + Math.random() * 6) + "s";
+    document.body.appendChild(h);
+  }
+
+  // Roses
+  for (let i = 0; i < 20; i++) {
+    let r = document.createElement("div");
+    r.className = "rose";
+    r.innerText = "🌹";
+    r.style.left = Math.random() * 100 + "vw";
+    r.style.animationDuration = (7 + Math.random() * 6) + "s";
+    document.body.appendChild(r);
+  }
+}
+</script>
+
+</body>
+</html>
